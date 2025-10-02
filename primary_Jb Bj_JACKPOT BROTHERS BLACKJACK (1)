@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Blackjack Demo</title>
+<style>
+body { font-family: sans-serif; text-align: center; background: #2b2b2b; color: #fff; }
+button { padding: 10px 20px; margin: 5px; font-size: 16px; }
+#cards { margin: 20px; }
+</style>
+</head>
+<body>
+
+<h1>Blackjack Demo</h1>
+<p>Bakiye: <span id="balance">1000</span>₺</p>
+
+<div id="cards"></div>
+
+<button onclick="hit()">Hit</button>
+<button onclick="stand()">Stand</button>
+<button onclick="restart()">Yeniden Başla</button>
+
+<script>
+let playerCards = [];
+let dealerCards = [];
+
+function getRandomCard() {
+    const cards = [2,3,4,5,6,7,8,9,10,10,10,10,11];
+    return cards[Math.floor(Math.random() * cards.length)];
+}
+
+function calculateTotal(cards) {
+    let total = cards.reduce((a,b)=>a+b,
